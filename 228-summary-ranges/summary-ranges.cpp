@@ -1,29 +1,41 @@
 class Solution {
 public:
     vector<string> summaryRanges(vector<int>& nums) {
-         vector<string> ans;
-        int n = nums.size();
 
-        int i = 0;
+        if(nums.empty()){
+            return {};
+        }
 
-        while(i < n) {
+        int prev = nums[0], start = nums[0];
+        vector<string> ans;
 
-            int start = nums[i];
+        for(int i = 1; i < nums.size(); i++){
 
-            while(i + 1 < n && nums[i] + 1 == nums[i + 1]) {
-                i++;
+            if(nums[i] == prev + 1){
+                prev = nums[i];
             }
+            else{
 
-            int end = nums[i];
+                // Save the previous range
+                if(start == prev){
+                    ans.push_back(to_string(start));
+                }
+                else{
+                    ans.push_back(to_string(start) + "->" + to_string(prev));
+                }
 
-            if(start == end) {
-                ans.push_back(to_string(start));
+                // Start a new range
+                start = nums[i];
+                prev = nums[i];
             }
-            else {
-                ans.push_back(to_string(start) + "->" + to_string(end));
-            }
+        }
 
-            i++;
+        // IMPORTANT: Save the LAST remaining range
+        if(start == prev){
+            ans.push_back(to_string(start));
+        }
+        else{
+            ans.push_back(to_string(start) + "->" + to_string(prev));
         }
 
         return ans;
